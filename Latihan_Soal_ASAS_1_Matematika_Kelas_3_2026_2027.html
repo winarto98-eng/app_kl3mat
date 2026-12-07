@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan Soal ASAS 1 - Kelas 3 Matematika (2026/2027)</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #f59e0b;
+    --secondary-dark: #d97706;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #dcfce7 100%);
+    min-height: 100vh;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  /* Start Screen */
+  .start-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 22px;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.12);
+    border: 3px solid #93c5fd;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .badge-top {
+    display: inline-block;
+    background: #fef08a;
+    color: #854d0e;
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 99px;
+    border: 2px solid #facc15;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .headline-box {
+    background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    color: white;
+    padding: 22px 16px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    box-shadow: 0 6px 15px rgba(29, 78, 216, 0.25);
+  }
+
+  .headline-box h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    color: #fde047;
+  }
+
+  .headline-box h2 {
+    font-size: 1.55rem;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+
+  .headline-box h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    opacity: 0.95;
+  }
+
+  .headline-meta {
+    background: rgba(255, 255, 255, 0.18);
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .headline-year {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #dbeafe;
+  }
+
+  .info-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .pill {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .form-group {
+    text-align: left;
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1e3a8a;
+    font-size: 0.95rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .btn-start {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #16a34a, #22c55e);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #15803d;
+    transition: transform 0.1s;
+    margin-top: 6px;
+  }
+
+  .btn-start:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #15803d;
+  }
+
+  /* Quiz Screen */
+  .quiz-screen {
+    display: none;
+    width: 100%;
+    padding-bottom: 85px;
+  }
+
+  .top-bar {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 2px solid #bfdbfe;
+    margin-bottom: 12px;
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+  }
+
+  .student-info {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+
+  .student-info span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .timer-box {
+    background: #fef3c7;
+    border: 2px solid #f59e0b;
+    color: #b45309;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .timer-box.warning {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #dc2626;
+    animation: pulse 1s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+
+  /* Map Toggle & Panel */
+  .map-toggle-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .btn-map {
+    background: #eff6ff;
+    border: 2px solid #60a5fa;
+    color: #1d4ed8;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .progress-text {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #334155;
+    background: white;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .question-map {
+    background: white;
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 2px solid #93c5fd;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  @media (min-width: 500px) {
+    .map-grid {
+      grid-template-columns: repeat(10, 1fr);
+    }
+  }
+
+  .map-btn {
+    aspect-ratio: 1;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #475569;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .map-btn.active {
+    border-color: #2563eb;
+    background: #dbeafe;
+    color: #1d4ed8;
+    transform: scale(1.06);
+  }
+
+  .map-btn.answered-correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #15803d;
+  }
+
+  .map-btn.answered-wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #b91c1c;
+  }
+
+  /* Question Card */
+  .q-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    border: 2.5px solid #bfdbfe;
+  }
+
+  .q-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #e2e8f0;
+  }
+
+  .q-num {
+    background: #2563eb;
+    color: white;
+    font-weight: 900;
+    padding: 5px 13px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+  }
+
+  .q-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .tag-type {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+
+  .tag-level {
+    background: #e0e7ff;
+    color: #3730a3;
+    border: 1px solid #a5b4fc;
+  }
+
+  .q-text {
+    font-size: 1.08rem;
+    line-height: 1.6;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 18px;
+  }
+
+  .q-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.95rem;
+  }
+
+  .q-table th, .q-table td {
+    border: 2px solid #93c5fd;
+    padding: 8px 10px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .q-table th {
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+
+  /* PG Options */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 13px 15px;
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1e293b;
+    transition: all 0.15s;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #60a5fa;
+  }
+
+  .opt-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .option-btn.selected-correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+  }
+
+  .option-btn.selected-correct .opt-letter {
+    background: var(--success);
+    color: white;
+  }
+
+  .option-btn.selected-wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+  }
+
+  .option-btn.selected-wrong .opt-letter {
+    background: var(--danger);
+    color: white;
+  }
+
+  .option-btn.reveal-correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+  }
+
+  .option-btn.reveal-correct .opt-letter {
+    background: var(--success);
+    color: white;
+  }
+
+  /* Text Inputs for Isian & Uraian */
+  .inputs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .input-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .input-row label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1e40af;
+  }
+
+  .text-answer {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #93c5fd;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .text-answer:focus {
+    border-color: #2563eb;
+    background: #f0f9ff;
+  }
+
+  .text-answer:disabled {
+    background: #f1f5f9;
+    color: #334155;
+  }
+
+  .symbol-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    background: #f1f5f9;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .symbol-bar span {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #475569;
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .sym-btn {
+    background: white;
+    border: 1.5px solid #94a3b8;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    color: #0f172a;
+  }
+
+  .sym-btn:active {
+    background: #dbeafe;
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #78350f;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #d97706;
+    width: 100%;
+  }
+
+  .btn-check:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 14px;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .feedback-box.correct {
+    background: #dcfce7;
+    border: 2.5px solid #16a34a;
+    color: #14532d;
+  }
+
+  .feedback-box.wrong {
+    background: #fee2e2;
+    border: 2.5px solid #dc2626;
+    color: #7f1d1d;
+  }
+
+  .feedback-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .feedback-exp {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 2.5px solid #bfdbfe;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    z-index: 30;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .nav-inner {
+    width: 100%;
+    max-width: 720px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    padding: 12px 8px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .btn-prev {
+    background: #e2e8f0;
+    color: #334155;
+  }
+
+  .btn-prev:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-finish {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    box-shadow: 0 3px 0 #991b1b;
+  }
+
+  .btn-next {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    box-shadow: 0 3px 0 #1d4ed8;
+  }
+
+  .btn-next:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 50;
+  }
+
+  .modal-box {
+    background: white;
+    border-radius: 18px;
+    padding: 24px 20px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    border: 3px solid #f59e0b;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  }
+
+  .modal-icon {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+  }
+
+  .modal-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 8px;
+  }
+
+  .modal-sub {
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .btn-modal-cancel {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .btn-modal-confirm {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Result Screen */
+  .result-screen {
+    display: none;
+    width: 100%;
+    margin-top: 10px;
+    padding-bottom: 30px;
+  }
+
+  .result-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 26px 20px;
+    text-align: center;
+    border: 3px solid #60a5fa;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 16px auto;
+    border: 6px solid #bfdbfe;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+  }
+
+  .score-circle .label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .score-circle .val {
+    font-size: 2.6rem;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .result-identity {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stat-box {
+    padding: 14px;
+    border-radius: 12px;
+    font-weight: 800;
+  }
+
+  .stat-correct {
+    background: #dcfce7;
+    color: #15803d;
+    border: 2px solid #86efac;
+  }
+
+  .stat-wrong {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 2px solid #fca5a5;
+  }
+
+  .stat-num {
+    font-size: 1.6rem;
+    display: block;
+  }
+
+  .btn-review {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #78350f;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #d97706;
+    margin-bottom: 12px;
+  }
+
+  .btn-retry {
+    width: 100%;
+    padding: 12px;
+    background: #e2e8f0;
+    color: #334155;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Full Review Section */
+  .review-list {
+    margin-top: 20px;
+    text-align: left;
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .review-item {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    border-left: 6px solid #94a3b8;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .review-item.rev-correct {
+    border-left-color: #16a34a;
+  }
+
+  .review-item.rev-wrong {
+    border-left-color: #dc2626;
+  }
+
+  .rev-head {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+
+  .rev-q {
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  .rev-ans {
+    font-size: 0.9rem;
+    background: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .rev-exp {
+    font-size: 0.88rem;
+    color: #334155;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- START SCREEN -->
+  <div id="startScreen" class="start-card">
+    <div class="badge-top">KURIKULUM MERDEKA • SEMESTER GANJIL</div>
+    <div class="headline-box">
+      <h1>APLIKASI SEDERHANA</h1>
+      <h2>LATIHAN SOAL ASAS 1</h2>
+      <h3>SEKOLAH DASAR</h3>
+      <div class="headline-meta">Kelas : 3 (Tiga) • Matematika</div>
+      <div class="headline-year">Tahun Ajaran 2026/2027</div>
+    </div>
+
+    <div class="info-pills">
+      <div class="pill">📝 35 Soal (15 PG, 15 Isian, 5 Uraian)</div>
+      <div class="pill">⏱️ Waktu: 120 Menit</div>
+      <div class="pill">🔊 Efek Suara Interaktif</div>
+    </div>
+
+    <div class="form-group">
+      <label for="inputNama">Nama Lengkap :</label>
+      <input type="text" id="inputNama" placeholder="Ketik nama lengkapmu di sini..." autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="inputKelas">Kelas :</label>
+      <input type="text" id="inputKelas" placeholder="Contoh: 3A / 3B / III" value="3" autocomplete="off">
+    </div>
+
+    <div id="startError" class="error-msg">⚠️ Harap isi Nama Lengkap dan Kelas terlebih dahulu!</div>
+
+    <button class="btn-start" onclick="startQuiz()">🚀 MULAI MENGERJAKAN</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quizScreen" class="quiz-screen">
+    <div class="top-bar">
+      <div class="student-info">
+        <div id="dispNama">Nama Siswa</div>
+        <span id="dispKelas">Kelas 3</span>
+      </div>
+      <div id="timerBox" class="timer-box">
+        <span>⏱️</span>
+        <span id="timerText">02:00:00</span>
+      </div>
+    </div>
+
+    <div class="map-toggle-bar">
+      <button class="btn-map" onclick="toggleMap()">🗺️ Peta Nomor Soal</button>
+      <div class="progress-text" id="progressText">Terjawab: 0 / 35</div>
+    </div>
+
+    <div id="questionMap" class="question-map" style="display: none;">
+      <div class="map-grid" id="mapGrid"></div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-header">
+        <div class="q-num" id="qNumLabel">Soal No. 1</div>
+        <div class="q-tags">
+          <span class="tag tag-type" id="qTypeLabel">Pilihan Ganda</span>
+          <span class="tag tag-level" id="qLevelLabel">Level L1</span>
+        </div>
+      </div>
+
+      <div class="q-text" id="qText"></div>
+
+      <div id="answerArea"></div>
+
+      <div id="feedbackBox" class="feedback-box">
+        <div class="feedback-title" id="feedbackTitle"></div>
+        <div class="feedback-exp" id="feedbackExp"></div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-inner">
+        <button class="nav-btn btn-prev" id="btnPrev" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+        <button class="nav-btn btn-finish" onclick="openConfirmModal()">🏁 Selesai</button>
+        <button class="nav-btn btn-next" id="btnNext" onclick="nextQuestion()">Berikutnya ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="resultScreen" class="result-screen">
+    <div class="result-card">
+      <div class="badge-top">HASIL LATIHAN ASAS 1 • MATEMATIKA</div>
+      <h2>Selamat, Latihan Selesai! 🎉</h2>
+
+      <div class="score-circle">
+        <span class="label">Nilai Akhir</span>
+        <span class="val" id="resScore">0</span>
+      </div>
+
+      <div class="result-identity" id="resIdentity"></div>
+
+      <div class="stats-grid">
+        <div class="stat-box stat-correct">
+          <span class="stat-num" id="resCorrect">0</span>
+          ✅ Jawaban Benar
+        </div>
+        <div class="stat-box stat-wrong">
+          <span class="stat-num" id="resWrong">0</span>
+          ❌ Jawaban Salah
+        </div>
+      </div>
+
+      <button class="btn-review" onclick="toggleFullReview()">📖 Lihat Pembahasan Lengkap Seluruh Soal</button>
+      <button class="btn-retry" onclick="location.reload()">🔄 Ulangi Latihan dari Awal</button>
+
+      <div id="reviewList" class="review-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirmModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-icon">🤔</div>
+    <div class="modal-title">Apakah anda yakin akan mengumpulkan jawaban?</div>
+    <div class="modal-sub" id="modalSubText">Pastikan semua soal sudah kamu periksa dengan teliti ya!</div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeConfirmModal()">Teliti Jawaban Lagi</button>
+      <button class="btn-modal-confirm" onclick="finishQuiz()">Yakin</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Web Audio API Sound Effects
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playSound(type) {
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  const now = audioCtx.currentTime;
+  if (type === 'correct') {
+    // Cheerful ascending major triad
+    const freqs = [523.25, 659.25, 783.99, 1046.50];
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, now + idx * 0.08);
+      gain.gain.setValueAtTime(0.22, now + idx * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.08);
+      osc.stop(now + idx * 0.08 + 0.36);
+    });
+  } else {
+    // Gentle low buzz
+    const freqs = [240, 180];
+    freqs.forEach((f, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(f, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.16, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.32);
+    });
+  }
+}
+
+// 35 Questions strictly mapped to Kisi-Kisi Matematika Kelas 3 ASAS 1 2026/2027
+const questions = [
+  // NO 1: PG | L1 | Membaca bilangan cacah sampai 1.000
+  {
+    no: 1,
+    type: 'PG',
+    level: 'L1',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Perhatikan bilangan berikut: <b>748</b>.<br>Bilangan tersebut dibaca ....',
+    options: [
+      'Tujuh ratus empat delapan',
+      'Tujuh ratus empat puluh delapan',
+      'Tujuh puluh empat delapan',
+      'Tujuh ratus delapan puluh empat'
+    ],
+    answer: 1,
+    explanation: 'Angka 7 menempati ratusan (tujuh ratus), angka 4 menempati puluhan (empat puluh), dan angka 8 menempati satuan (delapan). Jadi 748 dibaca "Tujuh ratus empat puluh delapan".'
+  },
+  // NO 2: PG | L1 | Menentukan nilai tempat bilangan cacah sampai 1.000
+  {
+    no: 2,
+    type: 'PG',
+    level: 'L1',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Pada bilangan <b>639</b>, angka <b>3</b> menempati nilai tempat ....',
+    options: [
+      'Ratusan',
+      'Puluhan',
+      'Satuan',
+      'Ribuan'
+    ],
+    answer: 1,
+    explanation: 'Pada bilangan 639: angka 6 adalah ratusan, angka 3 adalah puluhan (nilainya 30), dan angka 9 adalah satuan.'
+  },
+  // NO 3: PG | L2 | Disajikan dua buah bilangan menentukan angka yang menempati nilai tempat yang disebutkan
+  {
+    no: 3,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Perhatikan dua bilangan berikut: <b>485</b> dan <b>912</b>.<br>Angka yang menempati nilai tempat <b>ratusan</b> pada bilangan pertama dan nilai tempat <b>satuan</b> pada bilangan kedua secara berturut-turut adalah ....',
+    options: [
+      '4 dan 2',
+      '8 dan 1',
+      '5 dan 9',
+      '4 dan 9'
+    ],
+    answer: 0,
+    explanation: 'Pada bilangan pertama (485), angka ratusannya adalah 4. Pada bilangan kedua (912), angka satuannya adalah 2. Jadi jawabannya 4 dan 2.'
+  },
+  // NO 4: PG | L2 | Disajikan bilangan menentukan angka yang lebih kecil/lebih besar
+  {
+    no: 4,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Perhatikan kumpulan bilangan berikut: <b>564, 546, 654, 465</b>.<br>Bilangan yang nilainya <b>paling kecil</b> adalah ....',
+    options: [
+      '564',
+      '546',
+      '654',
+      '465'
+    ],
+    answer: 3,
+    explanation: 'Bandingkan angka ratusannya terlebih dahulu: 5, 5, 6, dan 4. Karena 4 paling kecil, maka bilangan terkecil adalah 465.'
+  },
+  // NO 5: PG | L2 | Penjumlahan dan pengurangan bilangan cacah sampai 100 (cerita)
+  {
+    no: 5,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Ibu membeli <b>45</b> buah jeruk di pasar. Sesampainya di rumah, sebanyak <b>18</b> buah jeruk dibagikan kepada tetangga. Sisa jeruk Ibu sekarang adalah ....',
+    options: [
+      '23 buah',
+      '27 buah',
+      '33 buah',
+      '63 buah'
+    ],
+    answer: 1,
+    explanation: 'Operasi pengurangan: 45 - 18 = 27. Jadi sisa jeruk Ibu adalah 27 buah.'
+  },
+  // NO 6: PG | L2 | Perkalian bilangan cacah sampai 100 (soal cerita sederhana)
+  {
+    no: 6,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Siti memiliki <b>6</b> kotak pensil. Setiap kotak berisi <b>8</b> batang pensil warna. Jumlah seluruh pensil warna milik Siti adalah ....',
+    options: [
+      '14 batang',
+      '42 batang',
+      '48 batang',
+      '54 batang'
+    ],
+    answer: 2,
+    explanation: 'Total pensil = 6 kotak × 8 batang = 48 batang pensil warna.'
+  },
+  // NO 7: PG | L2 | Identifikasi pasangan pertidaksamaan dan nilai tempat penentu yang benar
+  {
+    no: 7,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Perhatikan pernyataan perbandingan bilangan dan nilai tempat penentunya berikut:<br>1) 782 > 759 (ditentukan oleh angka puluhan)<br>2) 435 < 439 (ditentukan oleh angka ratusan)<br>3) 614 > 598 (ditentukan oleh angka ratusan)<br>4) 821 < 812 (ditentukan oleh angka satuan)<br><br>Pasangan pertidaksamaan dan nilai tempat penentu yang benar adalah ....',
+    options: [
+      '1 dan 2',
+      '1 dan 3',
+      '2 dan 4',
+      '3 dan 4'
+    ],
+    answer: 1,
+    explanation: 'Pernyataan 1 benar karena ratusannya sama (7), sehingga penentunya adalah puluhan (8 > 5). Pernyataan 3 benar karena langsung ditentukan oleh ratusan (6 > 5).'
+  },
+  // NO 8: PG | L1 | Kalimat matematika penjumlahan dengan satu bilangan belum diketahui
+  {
+    no: 8,
+    type: 'PG',
+    level: 'L1',
+    materi: 'Kalimat matematika',
+    text: 'Perhatikan kalimat matematika berikut:<br><b>34 + ... = 75</b><br>Bilangan yang tepat untuk mengisi titik-titik tersebut adalah ....',
+    options: [
+      '31',
+      '41',
+      '49',
+      '109'
+    ],
+    answer: 1,
+    explanation: 'Untuk mencari bilangan yang belum diketahui: 75 - 34 = 41. Cek: 34 + 41 = 75.'
+  },
+  // NO 9: PG | L2 | Cerita pengurangan -> menentukan model kalimat matematika
+  {
+    no: 9,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Beni memiliki sejumlah kelereng. Setelah ia memberikan <b>16</b> kelereng kepada adiknya, kelereng Beni masih tersisa <b>29</b> butir. Jika jumlah kelereng Beni mula-mula dilambangkan dengan <b>n</b>, kalimat matematika yang sesuai adalah ....',
+    options: [
+      'n + 16 = 29',
+      'n - 16 = 29',
+      '29 - n = 16',
+      '16 - n = 29'
+    ],
+    answer: 1,
+    explanation: 'Kelereng mula-mula (n) dikurangi yang diberikan (16) sama dengan sisa kelereng (29), sehingga ditulis: n - 16 = 29.'
+  },
+  // NO 10: PG | L2 | Disajikan cerita -> menentukan bentuk kalimat matematika yang tepat
+  {
+    no: 10,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Di perpustakaan kelas terdapat <b>38</b> buku cerita. Ibu guru menambahkan beberapa buku baru sehingga jumlah buku cerita sekarang menjadi <b>60</b> buku. Kalimat matematika yang tepat untuk cerita tersebut adalah ....',
+    options: [
+      '38 + ... = 60',
+      '60 + 38 = ...',
+      '38 - ... = 60',
+      '... - 38 = 60'
+    ],
+    answer: 0,
+    explanation: 'Buku awal 38 ditambah buku baru (...) menghasilkan 60 buku, sehingga bentuk kalimat matematikanya adalah 38 + ... = 60.'
+  },
+  // NO 11: PG | L2 | Menentukan kalimat matematika yang nilainya benar
+  {
+    no: 11,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Di antara kalimat matematika di bawah ini, manakah yang bernilai <b>benar</b>?',
+    options: [
+      '47 + 28 = 65',
+      '82 - 36 = 46',
+      '54 + 19 = 63',
+      '71 - 25 = 56'
+    ],
+    answer: 1,
+    explanation: 'Mari kita hitung masing-masing: 47 + 28 = 75 (salah); 82 - 36 = 46 (benar); 54 + 19 = 73 (salah); 71 - 25 = 46 (salah).'
+  },
+  // NO 12: PG | L2 | Disajikan cerita -> menghitung hasilnya dengan tepat
+  {
+    no: 12,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Lani mengumpulkan <b>27</b> kerang di pantai. Dayu juga mengumpulkan beberapa kerang. Jika jumlah kerang mereka berdua adalah <b>64</b> buah, maka banyak kerang yang dikumpulkan Dayu adalah ....',
+    options: [
+      '33 buah',
+      '37 buah',
+      '47 buah',
+      '91 buah'
+    ],
+    answer: 1,
+    explanation: '27 + kerang Dayu = 64 → Kerang Dayu = 64 - 27 = 37 buah.'
+  },
+  // NO 13: PG | L2 | Informasi selisih dua bilangan -> menganalisis pasangan kemungkinan nilai
+  {
+    no: 13,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Selisih dua buah bilangan adalah <b>25</b>. Pasangan bilangan di bawah ini yang memiliki selisih 25 adalah ....',
+    options: [
+      '62 dan 47',
+      '74 dan 49',
+      '81 dan 66',
+      '53 dan 38'
+    ],
+    answer: 1,
+    explanation: 'Hitung selisih tiap pasangan: 62 - 47 = 15; 74 - 49 = 25 (benar); 81 - 66 = 15; 53 - 38 = 15.'
+  },
+  // NO 14: PG | L2 | Disajikan cerita pengurangan -> menghitung hasilnya dengan tepat
+  {
+    no: 14,
+    type: 'PG',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Sebuah toko kue membuat <b>85</b> donat pada pagi hari. Hingga sore hari, donat yang tersisa tinggal <b>19</b> buah. Banyak donat yang terjual adalah ....',
+    options: [
+      '64 buah',
+      '66 buah',
+      '74 buah',
+      '76 buah'
+    ],
+    answer: 1,
+    explanation: '85 - donat terjual = 19 → Donat terjual = 85 - 19 = 66 buah.'
+  },
+  // NO 15: PG | L3 | Kalimat matematika penjumlahan rumpang -> pasangan menghasilkan nilai tertentu
+  {
+    no: 15,
+    type: 'PG',
+    level: 'L3',
+    materi: 'Kalimat matematika',
+    text: 'Perhatikan kalimat matematika penjumlahan rumpang berikut:<br>(I) 36 + <b>A</b> = 80<br>(II) <b>B</b> + 45 = 90<br>(III) 28 + <b>C</b> = 72<br>(IV) <b>D</b> + 39 = 85<br><br>Pasangan huruf yang memiliki nilai <b>44</b> adalah ....',
+    options: [
+      'A dan B',
+      'A dan C',
+      'B dan D',
+      'C dan D'
+    ],
+    answer: 1,
+    explanation: 'A = 80 - 36 = 44; B = 90 - 45 = 45; C = 72 - 28 = 44; D = 85 - 39 = 46. Jadi pasangan yang bernilai 44 adalah A dan C.'
+  },
+
+  // NO 16: ISIAN | L1 | Menyusun bilangan apabila diketahui angka pada setiap nilai tempatnya
+  {
+    no: 16,
+    type: 'Isian Singkat',
+    level: 'L1',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Sebuah bilangan terdiri atas <b>8 ratusan</b>, <b>0 puluhan</b>, dan <b>5 satuan</b>.<br>Tuliskan lambang bilangan tersebut!',
+    inputs: [
+      { label: 'Lambang Bilangan:', placeholder: 'Contoh: 123', accepted: ['805'] }
+    ],
+    explanation: '8 ratusan = 800, 0 puluhan = 0, dan 5 satuan = 5. Jika digabungkan menjadi 805.'
+  },
+  // NO 17: ISIAN | L1 | Mengidentifikasi bilangan yang angka puluhannya ditempati oleh angka tertentu
+  {
+    no: 17,
+    type: 'Isian Singkat',
+    level: 'L1',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Perhatikan bilangan-bilangan berikut: <b>374, 725, 417, 672</b>.<br>Tuliskan <b>2 bilangan</b> yang angka <b>puluhannya</b> adalah angka <b>7</b>!',
+    inputs: [
+      { label: 'Bilangan Pertama:', placeholder: 'Ketik angka...', accepted: ['374', '672'] },
+      { label: 'Bilangan Kedua:', placeholder: 'Ketik angka...', accepted: ['374', '672'] }
+    ],
+    requireDistinct: true,
+    explanation: 'Pada 374, angka puluhannya 7. Pada 725, angka 7 adalah ratusan. Pada 417, angka 7 adalah satuan. Pada 672, angka puluhannya 7. Jadi jawabannya 374 dan 672.'
+  },
+  // NO 18: ISIAN | L2 | Menyusun bilangan ratusan sesuai ketentuan
+  {
+    no: 18,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Susunlah sebuah bilangan ratusan dengan ketentuan berikut:<br>• Angka satuannya adalah <b>9</b><br>• Angka ratusannya adalah <b>5</b><br>• Angka puluhannya adalah <b>2 kurangnya dari angka satuan</b>.<br>Bilangan berapakah aku?',
+    inputs: [
+      { label: 'Bilangan yang terbentuk:', placeholder: 'Ketik bilangan...', accepted: ['579'] }
+    ],
+    explanation: 'Ratusan = 5, Satuan = 9, Puluhan = 9 - 2 = 7. Jadi bilangan yang terbentuk adalah 579.'
+  },
+  // NO 19: ISIAN | L1 | Menentukan tanda pembanding (<, >, atau =) dengan tepat
+  {
+    no: 19,
+    type: 'Isian Singkat',
+    level: 'L1',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Isilah titik-titik di bawah ini dengan tanda pembanding <b>&lt;</b>, <b>&gt;</b>, atau <b>=</b> yang tepat!<br><br><div style="font-size:1.3rem; text-align:center; padding:10px; background:#eff6ff; border-radius:10px;"><b>649 &nbsp; ..... &nbsp; 694</b></div>',
+    symbols: ['<', '>', '='],
+    inputs: [
+      { label: 'Tanda Pembanding:', placeholder: 'Pilih atau ketik <, >, atau =', accepted: ['<'] }
+    ],
+    explanation: 'Ratusannya sama (6), sedangkan puluhannya 4 lebih kecil dari 9 (4 < 9). Jadi 649 < 694.'
+  },
+  // NO 20: ISIAN | L3 | Soal cerita pengurangan -> menghitung sisa benda
+  {
+    no: 20,
+    type: 'Isian Singkat',
+    level: 'L3',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Pedagang buah memiliki <b>92</b> buah apel. Pada pagi hari terjual <b>35</b> buah, dan pada sore hari terjual lagi <b>28</b> buah. Berapa sisa apel pedagang sekarang?',
+    inputs: [
+      { label: 'Sisa apel (angka saja):', placeholder: 'Contoh: 20', accepted: ['29', '29 buah', '29 apel'] }
+    ],
+    explanation: 'Sisa apel = 92 - 35 - 28 = 57 - 28 = 29 buah.'
+  },
+  // NO 21: ISIAN | L3 | Soal cerita perkalian -> menghitung total keseluruhan benda
+  {
+    no: 21,
+    type: 'Isian Singkat',
+    level: 'L3',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Di ruang kelas terdapat <b>4</b> baris meja. Setiap baris terdiri atas <b>5</b> meja, dan di atas setiap meja diletakkan <b>3</b> buah buku. Berapa jumlah seluruh buku di atas meja?',
+    inputs: [
+      { label: 'Jumlah seluruh buku (angka saja):', placeholder: 'Ketik angka...', accepted: ['60', '60 buku', '60 buah'] }
+    ],
+    explanation: 'Jumlah meja = 4 × 5 = 20 meja. Jumlah seluruh buku = 20 × 3 = 60 buku.'
+  },
+  // NO 22: ISIAN | L3 | Soal cerita pembagian -> menghitung hasilnya dengan benar
+  {
+    no: 22,
+    type: 'Isian Singkat',
+    level: 'L3',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Paman memetik <b>72</b> buah mangga. Mangga tersebut akan dimasukkan ke dalam <b>8</b> keranjang dengan jumlah yang sama banyak. Berapa isi mangga dalam setiap keranjang?',
+    inputs: [
+      { label: 'Isi tiap keranjang (angka saja):', placeholder: 'Ketik angka...', accepted: ['9', '9 buah', '9 mangga'] }
+    ],
+    explanation: '72 ÷ 8 = 9. Jadi setiap keranjang berisi 9 buah mangga.'
+  },
+  // NO 23: ISIAN | L1 | Kalimat matematika melibatkan huruf sebagai variabel
+  {
+    no: 23,
+    type: 'Isian Singkat',
+    level: 'L1',
+    materi: 'Kalimat matematika',
+    text: 'Diketahui kalimat matematika: <b>p + 29 = 74</b>.<br>Berapakah nilai <b>p</b>?',
+    inputs: [
+      { label: 'Nilai p:', placeholder: 'Ketik angka...', accepted: ['45'] }
+    ],
+    explanation: 'p = 74 - 29 = 45.'
+  },
+  // NO 24: ISIAN | L2 | Kalimat matematika penjumlahan rumpang
+  {
+    no: 24,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Lengkapilah bilangan yang belum diketahui pada penjumlahan rumpang berikut:<br><b>48 + ..... = 93</b>',
+    inputs: [
+      { label: 'Bilangan pengganti titik-titik:', placeholder: 'Ketik angka...', accepted: ['45'] }
+    ],
+    explanation: '93 - 48 = 45. Jadi 48 + 45 = 93.'
+  },
+  // NO 25: ISIAN | L2 | Narasi cerita penggabungan dua objek -> menuliskan bentuk kalimat matematika
+  {
+    no: 25,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Edo memiliki <b>34</b> butir kelereng merah dan <b>42</b> butir kelereng biru. Jika semua kelereng Edo digabungkan, jumlahnya menjadi <b>76</b> butir.<br>Tuliskan bentuk kalimat matematika penjumlahan yang sesuai!',
+    symbols: ['+', '-', '='],
+    inputs: [
+      { label: 'Kalimat Matematika:', placeholder: 'Contoh: 10 + 20 = 30', accepted: ['34+42=76', '42+34=76'] }
+    ],
+    normalizeSpace: true,
+    explanation: 'Penggabungan 34 kelereng merah dan 42 kelereng biru menjadi 76 ditulis: 34 + 42 = 76.'
+  },
+  // NO 26: ISIAN | L2 | Tabel penjumlahan rumpang
+  {
+    no: 26,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Perhatikan tabel penjumlahan rumpang berikut ini!<table class="q-table"><tr><th>Bilangan 1</th><th>Bilangan 2</th><th>Jumlah</th></tr><tr><td>35</td><td>50</td><td>85</td></tr><tr><td><b>A</b></td><td>38</td><td>85</td></tr><tr><td>57</td><td><b>B</b></td><td>85</td></tr></table>Tentukan nilai bilangan <b>A</b> dan <b>B</b>!',
+    inputs: [
+      { label: 'Nilai A:', placeholder: 'Ketik nilai A...', accepted: ['47'] },
+      { label: 'Nilai B:', placeholder: 'Ketik nilai B...', accepted: ['28'] }
+    ],
+    explanation: 'Nilai A = 85 - 38 = 47. Nilai B = 85 - 57 = 28.'
+  },
+  // NO 27: ISIAN | L2 | Data dua kelompok -> menghitung total seluruh data
+  {
+    no: 27,
+    type: 'Isian Singkat',
+    level: 'L2',
+    materi: 'Kalimat matematika',
+    text: 'Data peserta lomba mewarnai SD Nusantara:<br>• Kelompok Putra: <b>46</b> siswa<br>• Kelompok Putri: <b>49</b> siswa<br>Berapa jumlah seluruh peserta lomba mewarnai tersebut?',
+    inputs: [
+      { label: 'Jumlah seluruh peserta (angka saja):', placeholder: 'Ketik angka...', accepted: ['95', '95 siswa'] }
+    ],
+    explanation: 'Total peserta = 46 + 49 = 95 siswa.'
+  },
+  // NO 28: ISIAN | L3 | Cerita operasional hitung bertingkat
+  {
+    no: 28,
+    type: 'Isian Singkat',
+    level: 'L3',
+    materi: 'Kalimat matematika',
+    text: 'Di dalam bus terdapat <b>42</b> penumpang. Di halte pertama, turun <b>15</b> penumpang dan naik <b>9</b> penumpang baru. Berapa jumlah penumpang di dalam bus sekarang?',
+    inputs: [
+      { label: 'Jumlah penumpang sekarang:', placeholder: 'Ketik angka...', accepted: ['36', '36 penumpang', '36 orang'] }
+    ],
+    explanation: '42 - 15 + 9 = 27 + 9 = 36 penumpang.'
+  },
+  // NO 29: ISIAN | L3 | Menentukan kemungkinan kombinasi jumlah secara logis dan sistematis
+  {
+    no: 29,
+    type: 'Isian Singkat',
+    level: 'L3',
+    materi: 'Kalimat matematika',
+    text: 'Jumlah buku di rak atas dan rak bawah adalah <b>50</b> buku. Jika di rak atas terdapat lebih dari <b>20</b> buku dan jumlah buku di kedua rak merupakan kelipatan <b>10</b>, tuliskan <b>2 kemungkinan</b> pasangan jumlah buku (Rak Atas dan Rak Bawah)!',
+    inputs: [
+      { label: 'Kemungkinan 1 (contoh: 30 dan 20):', placeholder: 'Ketik pasangan...', accepted: ['30 dan 20', '30, 20', '30+20', '40 dan 10', '40, 10', '40+10'] },
+      { label: 'Kemungkinan 2 (contoh: 40 dan 10):', placeholder: 'Ketik pasangan...', accepted: ['30 dan 20', '30, 20', '30+20', '40 dan 10', '40, 10', '40+10'] }
+    ],
+    requireDistinct: true,
+    normalizeSpace: true,
+    explanation: 'Kelipatan 10 yang berjumlah 50 dengan rak atas > 20 adalah: (30 dan 20) serta (40 dan 10).'
+  },
+  // NO 30: ISIAN | L3 | Kalimat matematika persamaan dengan variabel
+  {
+    no: 30,
+    type: 'Isian Singkat',
+    level: 'L3',
+    materi: 'Kalimat matematika',
+    text: 'Perhatikan persamaan berikut:<br><b>24 + m = 60 - 15</b><br>Berapakah nilai variabel <b>m</b> agar persamaan tersebut benar?',
+    inputs: [
+      { label: 'Nilai m:', placeholder: 'Ketik angka...', accepted: ['21'] }
+    ],
+    explanation: 'Hitung ruas kanan dulu: 60 - 15 = 45. Maka 24 + m = 45 → m = 45 - 24 = 21.'
+  },
+
+  // NO 31: URAIAN | L1 | Tabel rumpang nilai tempat bilangan cacah sampai 1.000
+  {
+    no: 31,
+    type: 'Uraian',
+    level: 'L1',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Lengkapilah bagian tabel nilai tempat yang kosong (<b>A, B, dan C</b>) di bawah ini!<table class="q-table"><tr><th>Bilangan</th><th>Ratusan</th><th>Puluhan</th><th>Satuan</th></tr><tr><td>472</td><td>4</td><td><b>A</b></td><td>2</td></tr><tr><td><b>B</b></td><td>9</td><td>0</td><td>6</td></tr><tr><td>738</td><td>7</td><td>3</td><td><b>C</b></td></tr></table>',
+    inputs: [
+      { label: 'Isian A (Puluhan dari 472):', placeholder: 'Ketik angka...', accepted: ['7'] },
+      { label: 'Isian B (Bilangan dari 9 ratusan, 0 puluhan, 6 satuan):', placeholder: 'Ketik bilangan...', accepted: ['906'] },
+      { label: 'Isian C (Satuan dari 738):', placeholder: 'Ketik angka...', accepted: ['8'] }
+    ],
+    explanation: 'A = 7 (puluhan pada 472); B = 906 (gabungan 9 ratusan, 0 puluhan, 6 satuan); C = 8 (satuan pada 738).'
+  },
+  // NO 32: URAIAN | L2 | Perbandingan bilangan rumpang -> melengkapi bilangan atau tanda pertidaksamaan
+  {
+    no: 32,
+    type: 'Uraian',
+    level: 'L2',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Lengkapilah tiga perbandingan bilangan rumpang berikut dengan tanda (<b>&lt;, &gt;, =</b>) atau bilangan yang tepat!<br>1) 583 ..... 538<br>2) 745 &lt; 7<b>[X]</b>2 (isi angka puluhan X yang tepat)<br>3) 819 &gt; ..... (isi satu bilangan ratusan yang lebih kecil dari 819)',
+    symbols: ['<', '>', '='],
+    customValidator: (vals) => {
+      const v1 = vals[0].trim();
+      const v2 = parseInt(vals[1].trim(), 10);
+      const v3 = parseInt(vals[2].trim(), 10);
+      const ok1 = (v1 === '>');
+      const ok2 = (!isNaN(v2) && v2 >= 5 && v2 <= 9);
+      const ok3 = (!isNaN(v3) && v3 >= 100 && v3 < 819);
+      return ok1 && ok2 && ok3;
+    },
+    inputs: [
+      { label: '1) Tanda pembanding untuk 583 ..... 538 :', placeholder: 'Ketik <, >, atau =' },
+      { label: '2) Angka puluhan [X] agar 745 < 7[X]2 :', placeholder: 'Contoh: 5, 6, 7, 8, atau 9' },
+      { label: '3) Satu bilangan ratusan yang lebih kecil dari 819 :', placeholder: 'Contoh: 800' }
+    ],
+    explanation: '1) 583 > 538 (karena puluhan 8 > 3). 2) Angka X harus lebih besar dari 4 (boleh 5, 6, 7, 8, atau 9). 3) Bilangan ratusan apa saja di bawah 819 (misalnya 810, 800, 750).'
+  },
+  // NO 33: URAIAN | L3 | Soal cerita perkalian dan pembagian bertahap secara runtut
+  {
+    no: 33,
+    type: 'Uraian',
+    level: 'L3',
+    materi: 'Bilangan cacah sampai 1.000',
+    text: 'Bu Guru membeli <b>6</b> pak buku tulis. Setiap pak berisi <b>10</b> buku tulis. Semua buku tulis tersebut akan dibagikan sama banyak kepada <b>12</b> siswa berprestasi.<br>Selesaikan soal cerita di atas secara runtut!',
+    inputs: [
+      { label: 'Langkah 1 - Total seluruh buku tulis (6 × 10) :', placeholder: 'Ketik total buku...', accepted: ['60', '60 buku', '60 buah'] },
+      { label: 'Langkah 2 - Jumlah buku yang diterima setiap siswa (60 ÷ 12) :', placeholder: 'Ketik hasil akhir...', accepted: ['5', '5 buku', '5 buah'] }
+    ],
+    explanation: 'Langkah 1: Total buku = 6 pak × 10 buku = 60 buku. Langkah 2: Buku per siswa = 60 ÷ 12 = 5 buku.'
+  },
+  // NO 34: URAIAN | L3 | Menentukan minimal 3 kemungkinan pasangan bilangan penjumlahan total
+  {
+    no: 34,
+    type: 'Uraian',
+    level: 'L3',
+    materi: 'Kalimat matematika',
+    text: 'Dalam sebuah keranjang terdapat buah jeruk dan apel dengan jumlah total <b>80</b> buah.<br>Tuliskan <b>3 kemungkinan</b> pasangan bilangan (Jeruk + Apel = 80) yang berbeda!',
+    symbols: ['+', '='],
+    customValidator: (vals) => {
+      const pairs = new Set();
+      for (let raw of vals) {
+        const nums = raw.match(/\d+/g);
+        if (!nums || nums.length < 2) return false;
+        const a = parseInt(nums[0], 10);
+        const b = parseInt(nums[1], 10);
+        if (a <= 0 || b <= 0 || a + b !== 80) return false;
+        pairs.add(`${a}+${b}`);
+      }
+      return pairs.size === 3;
+    },
+    inputs: [
+      { label: 'Kemungkinan 1 (contoh: 50 + 30):', placeholder: 'Ketik pasangan bilangan...' },
+      { label: 'Kemungkinan 2 (contoh: 45 + 35):', placeholder: 'Ketik pasangan bilangan...' },
+      { label: 'Kemungkinan 3 (contoh: 60 + 20):', placeholder: 'Ketik pasangan bilangan...' }
+    ],
+    explanation: 'Setiap pasangan dua bilangan positif yang dijumlahkan hasilnya 80 dinyatakan benar, misalnya: 50 + 30, 45 + 35, dan 60 + 20.'
+  },
+  // NO 35: URAIAN | L3 | Soal cerita operasi hitung campuran -> menghitung jumlah akhir secara akurat
+  {
+    no: 35,
+    type: 'Uraian',
+    level: 'L3',
+    materi: 'Kalimat matematika',
+    text: 'Pak Tani memanen <b>65</b> buah semangka. Sebanyak <b>28</b> semangka dijual ke pasar. Kemudian Pak Tani memanen lagi <b>34</b> semangka dari kebunnya.<br>Tuliskan langkah kalimat matematikanya dan hitung jumlah semangka Pak Tani sekarang!',
+    symbols: ['+', '-', '='],
+    inputs: [
+      { label: 'Kalimat Matematika (contoh: 65 - 28 + 34):', placeholder: 'Ketik operasi hitungnya...', accepted: ['65-28+34', '65-28+34=71', '(65-28)+34', '(65-28)+34=71'] },
+      { label: 'Jumlah akhir semangka Pak Tani:', placeholder: 'Ketik hasil akhir...', accepted: ['71', '71 buah', '71 semangka'] }
+    ],
+    normalizeSpace: true,
+    explanation: 'Kalimat matematika: 65 - 28 + 34 = 37 + 34 = 71. Jadi jumlah semangka Pak Tani sekarang adalah 71 buah.'
+  }
+];
+
+let currentIdx = 0;
+let userState = questions.map(() => ({
+  answered: false,
+  isCorrect: false,
+  selectedOption: null,
+  textAnswers: []
+}));
+let activeInputEl = null;
+let timerSeconds = 120 * 60; // 120 minutes = 7200 seconds
+let timerInterval = null;
+let studentName = '';
+let studentClass = '';
+
+function startQuiz() {
+  const namaVal = document.getElementById('inputNama').value.trim();
+  const kelasVal = document.getElementById('inputKelas').value.trim();
+  const errEl = document.getElementById('startError');
+
+  if (!namaVal || !kelasVal) {
+    errEl.style.display = 'block';
+    return;
+  }
+
+  errEl.style.display = 'none';
+  studentName = namaVal;
+  studentClass = kelasVal;
+
+  document.getElementById('dispNama').textContent = studentName;
+  document.getElementById('dispKelas').textContent = 'Kelas ' + studentClass + ' • Matematika';
+
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+
+  buildMap();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timerSeconds--;
+    updateTimerDisplay();
+    if (timerSeconds <= 300) {
+      document.getElementById('timerBox').classList.add('warning');
+    }
+    if (timerSeconds <= 0) {
+      clearInterval(timerInterval);
+      finishQuiz(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const hrs = Math.floor(timerSeconds / 3600);
+  const mins = Math.floor((timerSeconds % 3600) / 60);
+  const secs = timerSeconds % 60;
+  const formatted =
+    String(hrs).padStart(2, '0') + ':' +
+    String(mins).padStart(2, '0') + ':' +
+    String(secs).padStart(2, '0');
+  document.getElementById('timerText').textContent = formatted;
+}
+
+function buildMap() {
+  const grid = document.getElementById('mapGrid');
+  grid.innerHTML = '';
+  questions.forEach((q, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'map-btn';
+    btn.id = 'map-btn-' + idx;
+    btn.textContent = q.no;
+    btn.onclick = () => {
+      renderQuestion(idx);
+    };
+    grid.appendChild(btn);
+  });
+  updateMapStatus();
+}
+
+function toggleMap() {
+  const mapEl = document.getElementById('questionMap');
+  mapEl.style.display = mapEl.style.display === 'none' ? 'block' : 'none';
+}
+
+function updateMapStatus() {
+  let answeredCount = 0;
+  questions.forEach((_, idx) => {
+    const btn = document.getElementById('map-btn-' + idx);
+    if (!btn) return;
+    btn.className = 'map-btn';
+    if (idx === currentIdx) btn.classList.add('active');
+    if (userState[idx].answered) {
+      answeredCount++;
+      btn.classList.add(userState[idx].isCorrect ? 'answered-correct' : 'answered-wrong');
+    }
+  });
+  document.getElementById('progressText').textContent = `Terjawab: ${answeredCount} / ${questions.length}`;
+}
+
+function renderQuestion(idx) {
+  currentIdx = idx;
+  const q = questions[idx];
+  const state = userState[idx];
+
+  document.getElementById('qNumLabel').textContent = `Soal No. ${q.no}`;
+  document.getElementById('qTypeLabel').textContent = q.type === 'PG' ? 'Pilihan Ganda' : q.type;
+  document.getElementById('qLevelLabel').textContent = `Level ${q.level}`;
+  document.getElementById('qText').innerHTML = q.text;
+
+  const area = document.getElementById('answerArea');
+  area.innerHTML = '';
+  activeInputEl = null;
+
+  if (q.type === 'PG') {
+    const list = document.createElement('div');
+    list.className = 'options-list';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    q.options.forEach((opt, optIdx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.disabled = state.answered;
+
+      if (state.answered) {
+        if (optIdx === q.answer) {
+          btn.classList.add(state.selectedOption === optIdx ? 'selected-correct' : 'reveal-correct');
+        } else if (optIdx === state.selectedOption) {
+          btn.classList.add('selected-wrong');
+        }
+      }
+
+      btn.innerHTML = `<span class="opt-letter">${letters[optIdx]}</span><span>${opt}</span>`;
+      btn.onclick = () => handlePGOption(optIdx);
+      list.appendChild(btn);
+    });
+
+    area.appendChild(list);
+  } else {
+    // Isian Singkat or Uraian
+    if (q.symbols && q.symbols.length > 0) {
+      const symBar = document.createElement('div');
+      symBar.className = 'symbol-bar';
+      symBar.innerHTML = '<span>⌨️ Tombol Simbol Bantu (klik untuk memasukkan):</span>';
+      q.symbols.forEach(sym => {
+        const sBtn = document.createElement('button');
+        sBtn.type = 'button';
+        sBtn.className = 'sym-btn';
+        sBtn.textContent = sym;
+        sBtn.onclick = () => insertSymbol(sym);
+        symBar.appendChild(sBtn);
+      });
+      area.appendChild(symBar);
+    }
+
+    const inputsWrap = document.createElement('div');
+    inputsWrap.className = 'inputs-container';
+
+    q.inputs.forEach((inpCfg, inpIdx) => {
+      const row = document.createElement('div');
+      row.className = 'input-row';
+
+      const lbl = document.createElement('label');
+      lbl.textContent = inpCfg.label;
+
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'text-answer';
+      inp.id = `text-ans-${inpIdx}`;
+      inp.placeholder = inpCfg.placeholder || 'Ketik jawaban...';
+      inp.value = state.textAnswers[inpIdx] || '';
+      inp.disabled = state.answered;
+
+      inp.onfocus = () => {
+        activeInputEl = inp;
+      };
+
+      if (inpIdx === 0) activeInputEl = inp;
+
+      row.appendChild(lbl);
+      row.appendChild(inp);
+      inputsWrap.appendChild(row);
+    });
+
+    area.appendChild(inputsWrap);
+
+    const checkBtn = document.createElement('button');
+    checkBtn.className = 'btn-check';
+    checkBtn.textContent = state.answered ? '✔️ Jawaban Sudah Diperiksa' : '✔️ Periksa Jawaban';
+    checkBtn.disabled = state.answered;
+    checkBtn.onclick = handleTextCheck;
+    area.appendChild(checkBtn);
+  }
+
+  // Feedback box
+  const fbBox = document.getElementById('feedbackBox');
+  const fbTitle = document.getElementById('feedbackTitle');
+  const fbExp = document.getElementById('feedbackExp');
+
+  if (state.answered) {
+    fbBox.style.display = 'block';
+    fbBox.className = 'feedback-box ' + (state.isCorrect ? 'correct' : 'wrong');
+    fbTitle.innerHTML = state.isCorrect ? '✅ JAWABAN BENAR!' : '❌ JAWABAN SALAH!';
+    fbExp.innerHTML = `<strong>Pembahasan:</strong> ${q.explanation}`;
+  } else {
+    fbBox.style.display = 'none';
+  }
+
+  // Navigation buttons state
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === questions.length - 1;
+
+  updateMapStatus();
+}
+
+function insertSymbol(sym) {
+  if (!activeInputEl || activeInputEl.disabled) return;
+  const start = activeInputEl.selectionStart || activeInputEl.value.length;
+  const end = activeInputEl.selectionEnd || activeInputEl.value.length;
+  const text = activeInputEl.value;
+  activeInputEl.value = text.slice(0, start) + sym + text.slice(end);
+  activeInputEl.focus();
+  activeInputEl.selectionStart = activeInputEl.selectionEnd = start + sym.length;
+}
+
+function handlePGOption(optIdx) {
+  const q = questions[currentIdx];
+  if (userState[currentIdx].answered) return;
+
+  const isCorrect = optIdx === q.answer;
+  userState[currentIdx] = {
+    answered: true,
+    isCorrect: isCorrect,
+    selectedOption: optIdx,
+    textAnswers: []
+  };
+
+  playSound(isCorrect ? 'correct' : 'wrong');
+  renderQuestion(currentIdx);
+}
+
+function normalizeStr(s, removeSpaces) {
+  let res = s.trim().toLowerCase();
+  if (removeSpaces) {
+    res = res.replace(/\s+/g, '');
+  } else {
+    res = res.replace(/\s+/g, ' ');
+  }
+  return res;
+}
+
+function handleTextCheck() {
+  const q = questions[currentIdx];
+  if (userState[currentIdx].answered) return;
+
+  const rawValues = [];
+  for (let i = 0; i < q.inputs.length; i++) {
+    const val = document.getElementById(`text-ans-${i}`).value;
+    if (!val.trim()) {
+      alert('Harap isi semua kotak jawaban terlebih dahulu ya!');
+      return;
+    }
+    rawValues.push(val);
+  }
+
+  let isCorrect = false;
+  if (q.customValidator) {
+    isCorrect = q.customValidator(rawValues);
+  } else {
+    const matchedNormalized = new Set();
+    let allValid = true;
+    for (let i = 0; i < q.inputs.length; i++) {
+      const userNorm = normalizeStr(rawValues[i], q.normalizeSpace);
+      const acceptedNorms = q.inputs[i].accepted.map(a => normalizeStr(a, q.normalizeSpace));
+      if (!acceptedNorms.includes(userNorm)) {
+        allValid = false;
+        break;
+      }
+      matchedNormalized.add(userNorm);
+    }
+    if (allValid && q.requireDistinct) {
+      isCorrect = matchedNormalized.size === q.inputs.length;
+    } else {
+      isCorrect = allValid;
+    }
+  }
+
+  userState[currentIdx] = {
+    answered: true,
+    isCorrect: isCorrect,
+    selectedOption: null,
+    textAnswers: rawValues
+  };
+
+  playSound(isCorrect ? 'correct' : 'wrong');
+  renderQuestion(currentIdx);
+}
+
+function prevQuestion() {
+  if (currentIdx > 0) {
+    renderQuestion(currentIdx - 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function nextQuestion() {
+  if (currentIdx < questions.length - 1) {
+    renderQuestion(currentIdx + 1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function openConfirmModal() {
+  const unanswered = userState.filter(s => !s.answered).length;
+  const subEl = document.getElementById('modalSubText');
+  if (unanswered > 0) {
+    subEl.textContent = `Masih ada ${unanswered} soal yang belum dijawab. Apakah kamu tetap ingin mengumpulkan?`;
+  } else {
+    subEl.textContent = 'Semua 35 soal sudah kamu kerjakan! Siap melihat nilaimu?';
+  }
+  document.getElementById('confirmModal').style.display = 'flex';
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirmModal').style.display = 'none';
+}
+
+function finishQuiz(isTimeout = false) {
+  closeConfirmModal();
+  if (timerInterval) clearInterval(timerInterval);
+
+  if (isTimeout) {
+    alert('⏰ Waktu pengerjaan 120 menit telah habis! Jawabanmu otomatis dikumpulkan.');
+  }
+
+  const total = questions.length;
+  const correctCount = userState.filter(s => s.isCorrect).length;
+  const wrongCount = total - correctCount;
+  const finalScore = Math.round((correctCount / total) * 100);
+
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+
+  document.getElementById('resScore').textContent = finalScore;
+  document.getElementById('resIdentity').textContent = `Nama: ${studentName} • Kelas: ${studentClass} • Matematika`;
+  document.getElementById('resCorrect').textContent = correctCount;
+  document.getElementById('resWrong').textContent = wrongCount;
+
+  buildFullReview();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function buildFullReview() {
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  questions.forEach((q, idx) => {
+    const st = userState[idx];
+    const item = document.createElement('div');
+    item.className = 'review-item ' + (st.isCorrect ? 'rev-correct' : 'rev-wrong');
+
+    let userAnsText = '<em>Belum dijawab</em>';
+    let keyAnsText = '';
+
+    if (q.type === 'PG') {
+      if (st.answered && st.selectedOption !== null) {
+        userAnsText = `${letters[st.selectedOption]}. ${q.options[st.selectedOption]}`;
+      }
+      keyAnsText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+    } else {
+      if (st.answered && st.textAnswers.length > 0) {
+        userAnsText = st.textAnswers.join(' | ');
+      }
+      keyAnsText = q.inputs.map(inp => inp.accepted ? inp.accepted[0] : 'Sesuai kriteria').join(' | ');
+    }
+
+    item.innerHTML = `
+      <div class="rev-head">
+        <span>Soal No. ${q.no} (${q.type} • ${q.level})</span>
+        <span>${st.isCorrect ? '✅ Benar' : '❌ Salah'}</span>
+      </div>
+      <div class="rev-q">${q.text}</div>
+      <div class="rev-ans">
+        Jawabanmu: ${userAnsText}<br>
+        Kunci Jawaban: ${keyAnsText}
+      </div>
+      <div class="rev-exp"><strong>Pembahasan:</strong> ${q.explanation}</div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function toggleFullReview() {
+  const list = document.getElementById('reviewList');
+  if (list.style.display === 'none' || list.style.display === '') {
+    list.style.display = 'flex';
+  } else {
+    list.style.display = 'none';
+  }
+}
+</script>
+</body>
+</html>
